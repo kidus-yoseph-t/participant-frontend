@@ -1,15 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { of, switchMap, tap, throwError } from 'rxjs';
 import { ParticipantsModel } from '../core/models/participants.model';
 import { ParticipantService } from '../core/services/participant-service';
 import { NotificationServices } from '../core/services/notification-services';
-import { TopNavigationBar } from '../layouts/top-navigation-bar/top-navigation-bar';
 
 @Component({
-  imports: [ReactiveFormsModule, TopNavigationBar],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-participant-form',
   templateUrl: './participant-form.html',
 })

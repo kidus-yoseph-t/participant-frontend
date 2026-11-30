@@ -4,6 +4,7 @@ import { Participants } from './participants/participants'
 import { NotFound } from './not-found/not-found';
 import { ParticipantForm } from './participant-form/participant-form';
 import { authGuard } from './core/guards/auth-guard';
+import { Shell } from './layouts/shell/shell';
 
 export const routes: Routes = [
     {
@@ -18,12 +19,13 @@ export const routes: Routes = [
     },
 
     {
-        path: 'participants',
+        path: '',
+        component: Shell,
         canActivate: [authGuard],
         children: [
-        { path: '', component: Participants, title: 'Participants' },
-        { path: 'new', component: ParticipantForm },
-        { path: 'edit/:id', component: ParticipantForm},
+        { path: 'participants', component: Participants, title: 'Participants' },
+        { path: 'participants/new', component: ParticipantForm, title: "Add Participant" },
+        { path: 'participants/edit/:id', component: ParticipantForm, title: "Edit Participant"},
         ],
     },
     {

@@ -22,8 +22,7 @@ export class ParticipantService {
   private readonly baseUrl = `${environment.apiUrl}/participants`;
 
   private readonly participants = signal<ParticipantsModel[]>([]);
-  private logoVersions = new Map<number, number>
-
+  private logoVersions = new Map<number, number>();
   getParticipants() {
     return this.participants.asReadonly();
   }
@@ -56,10 +55,10 @@ export class ParticipantService {
   }
 
   updateParticipant(id: number, data: Omit<ParticipantsModel, 'id'>): Observable<unknown> {
-    return this.http.put(`${this.baseUrl}/${id}`, data).pipe(
-      switchMap (()=> this.fetchAll())
-    );
-  }
+  return this.http.put(`${this.baseUrl}/${id}`, data).pipe(
+    switchMap(() => this.fetchAll())
+  );
+}
 
   deleteParticipant(id: number): Observable<unknown> {
     return this.http.delete(`${this.baseUrl}/${id}`).pipe(
@@ -68,13 +67,13 @@ export class ParticipantService {
   }
 
   uploadLogo(id: number, file: File): Observable<unknown> {
-    const formData = new FormData();
-    formData.append('logo', file);
-    return this.http.post(`${this.baseUrl}/${id}/logo`, formData).pipe(
-      tap(() => this.logoVersions.set(id, Date.now())),
-      switchMap(() => this.fetchAll())
-    );
-  }
+  const formData = new FormData();
+  formData.append('logo', file);
+  return this.http.post(`${this.baseUrl}/${id}/logo`, formData).pipe(
+    tap(() => this.logoVersions.set(id, Date.now())),
+    switchMap(() => this.fetchAll())
+  );
+}
 
   logoUrl(p: ParticipantsModel): string | null {
   if (!p.logoPath) return null;
@@ -87,7 +86,6 @@ export class ParticipantService {
     if (!fileName) return null;
     url = `${environment.logoBaseUrl}${encodeURIComponent(fileName)}`;
   }
-
   const v = p.id !== undefined ? this.logoVersions.get(p.id) : undefined;
   return v ? `${url}${url.includes('?') ? '&' : '?'}v=${v}` : url;
 }
