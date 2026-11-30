@@ -126,12 +126,12 @@
                 </td>
                 <td class="text-end text-nowrap pe-4">
                   <a [routerLink]="['/participants/edit', p.id]"
-                     class="btn btn-sm btn-light nav-pill bg-warning-subtle" title="Edit" [attr.aria-label]="'Edit ' + p.name">
-                    <i class="bi bi-pencil"></i>Edit
+                     class="btn btn-sm btn-light rounded-circle" title="Edit" [attr.aria-label]="'Edit ' + p.name">
+                    <i class="bi bi-pencil"></i>
                   </a>
-                  <button type="button" class="btn btn-sm btn-light text-danger nav-pill ms-1 bg-danger-subtle"
+                  <button type="button" class="btn btn-sm btn-light text-danger rounded-circle ms-1"
                           title="Delete" [attr.aria-label]="'Delete ' + p.name" (click)="askDelete(p)">
-                    <i class="bi bi-trash"></i>Delete
+                    <i class="bi bi-trash"></i>
                   </button>
                 </td>
               </tr>
