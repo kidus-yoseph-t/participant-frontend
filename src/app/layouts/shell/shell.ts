@@ -5,8 +5,8 @@ import { AuthService } from '../../core/services/auth-services';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, NgTemplateOutlet],
-  selector: 'app-shell',
-  templateUrl: './shell.html'
+  templateUrl: './shell.html',
+  selector: 'app-shell'
 })
 export class Shell {
   private auth = inject(AuthService);
