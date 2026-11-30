@@ -13,6 +13,7 @@ const CLIENT_ID = environment.clientId;
 const TOKEN_KEY = 'auth_token';
 const EXPIRES_KEY = 'auth_expires_at';
 const DEFAULT_LIFETIME_SECONDS = 300;
+const USER_KEY = 'auth_user';
 
 @Service()
 export class AuthService {
@@ -20,8 +21,10 @@ export class AuthService {
   private router = inject(Router);
   private notify = inject(NotificationServices);
   private expiryTimer?: ReturnType<typeof setTimeout>;
+  
 
   readonly token = signal<string | null>(sessionStorage.getItem(TOKEN_KEY));
+  readonly username = signal<string | null>(sessionStorage.getItem(USER_KEY));
   private expiresAt = Number(sessionStorage.getItem(EXPIRES_KEY) ?? 0);
 
   constructor() {
@@ -50,6 +53,8 @@ export class AuthService {
         sessionStorage.setItem(TOKEN_KEY, token);
         sessionStorage.setItem(EXPIRES_KEY, String(this.expiresAt));
         this.token.set(token);
+        sessionStorage.setItem(USER_KEY, username);
+        this.username.set(username);
         this.scheduleExpiry();
       })
     );
@@ -66,6 +71,8 @@ export class AuthService {
     sessionStorage.removeItem(EXPIRES_KEY);
     this.expiresAt = 0;
     this.token.set(null);
+    sessionStorage.removeItem(USER_KEY);
+    this.username.set(null);
   }
 
   private scheduleExpiry(): void {

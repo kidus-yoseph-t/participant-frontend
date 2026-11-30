@@ -1,13 +1,15 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TopNavigationBar } from '../layouts/top-navigation-bar/top-navigation-bar';
 import { ConfirmModal } from '../shared/confirm-modal/confirm-modal';
 import { ParticipantService } from '../core/services/participant-service';
 import { NotificationServices } from '../core/services/notification-services';
+import { LoadingService } from '../core/services/loading-service';
 import { ParticipantsModel } from '../core/models/participants.model';
 
+type StatusFilter = 'ALL' | 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
+
 @Component({
-  imports: [TopNavigationBar, RouterLink, ConfirmModal],
+  imports: [RouterLink, ConfirmModal],
   selector: 'app-participants',
   templateUrl: './participants.html',
 })
@@ -16,8 +18,35 @@ export class Participants implements OnInit {
   private notify = inject(NotificationServices);
   private participants = this.participantService.getParticipants();
 
+  loading = inject(LoadingService).isLoading;
+
+  readonly statuses: StatusFilter[] = ['ALL', 'ACTIVE', 'INACTIVE', 'SUSPENDED'];
+  readonly skeletonRows = [1, 2, 3, 4, 5];
+
   searchTerm = signal('');
+  statusFilter = signal<StatusFilter>('ALL');
   pendingDelete = signal<ParticipantsModel | null>(null);
+
+  counts = computed<Record<StatusFilter, number>>(() => {
+    const all = this.participants();
+    return {
+      ALL: all.length,
+      ACTIVE: all.filter(p => p.status === 'ACTIVE').length,
+      INACTIVE: all.filter(p => p.status === 'INACTIVE').length,
+      SUSPENDED: all.filter(p => p.status === 'SUSPENDED').length,
+    };
+  });
+
+  filteredParticipants = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    const status = this.statusFilter();
+
+    const matches = this.participants().filter(p =>
+      (status === 'ALL' || p.status === status) &&
+      (!term || p.name.toLowerCase().includes(term) || p.bic.toLowerCase().includes(term))
+    );
+    return [...matches].sort((a, b) => a.name.localeCompare(b.name));
+  });
 
   deleteMessage = computed(() => {
     const p = this.pendingDelete();
@@ -25,19 +54,6 @@ export class Participants implements OnInit {
       ? `Are you sure you want to delete this bank? "${p.name}" will be removed permanently.`
       : '';
   });
-
-  filteredParticipants = computed(() => {
-    const term = this.searchTerm().trim().toLowerCase();
-    const all = this.participants();
-
-    return term
-      ? all.filter(p =>
-          p.name.toLowerCase().includes(term) ||
-          p.bic.toLowerCase().includes(term))
-      : all;
-  });
-
-  total = computed(() => this.participants().length);
 
   ngOnInit(): void {
     this.participantService.load();
@@ -58,12 +74,12 @@ export class Participants implements OnInit {
   confirmDelete(): void {
   const p = this.pendingDelete();
   if (!p || p.id === undefined) return;
-  const id = p.id; 
+  const id = p.id;                          // a plain number from here on
   this.pendingDelete.set(null);
 
   this.participantService.deleteParticipant(id).subscribe({
     next: () => this.notify.success(`"${p.name}" was deleted successfully.`),
-    error: () => {},
+    error: () => {},   // the error interceptor already showed the message
   });
 }
 }

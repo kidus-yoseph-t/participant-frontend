@@ -1,52 +1,77 @@
-<div class="d-flex justify-content-center align-items-center min-vh-100 bg-primary p-3">
+<div class="row g-0 min-vh-100">
 
-  <div class="card border-0 shadow-lg rounded-4 w-100" style="max-width: 420px;">
+  <!-- Brand panel -->
+  <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-between bg-dark text-white p-5 position-relative overflow-hidden">
+    <div class="position-absolute rounded-circle bg-primary opacity-25"
+         style="width: 460px; height: 460px; bottom: -160px; right: -140px;"></div>
+    <div class="position-absolute rounded-circle bg-brand-gradient opacity-25"
+         style="width: 240px; height: 240px; top: 80px; right: 60px;"></div>
 
-    <div class="card-body p-4 p-md-5">
-      <div class="text-center mb-4">
-        <div class="rounded-circle bg-dark text-white d-inline-flex align-items-center
-                    justify-content-center fs-4 fw-bold mb-3"
-             style="width: 56px; height: 56px;">A</div>
-        <h1 class="h3 fw-bold mb-1">Welcome back</h1>
-        <p class="text-body-secondary mb-0">Sign in to continue</p>
+    <div class="d-flex align-items-center gap-2 position-relative">
+      <span class="bg-brand-gradient rounded-3 d-inline-flex align-items-center justify-content-center fw-bold"
+            style="width: 40px; height: 40px;">A</span>
+      <span class="fw-semibold fs-5">Participant Portal</span>
+    </div>
+
+    <div class="position-relative">
+      <h2 class="display-4 fw-bold lh-1 mb-3">Manage<br />your banks</h2>
+      <p class="fs-5 text-white opacity-75 mb-4" style="max-width: 28rem;">
+        One secure place to register, update and review participant banks.
+      </p>
+      <ul class="list-unstyled mb-0">
+        <li class="mb-2"><i class="bi bi-shield-check text-primary me-2"></i>Secure sign-in with Keycloak</li>
+        <li class="mb-2"><i class="bi bi-search text-primary me-2"></i>Instant search by name or BIC</li>
+        <li><i class="bi bi-image text-primary me-2"></i>Bank logos at a glance</li>
+      </ul>
+    </div>
+
+    <div class="small text-white opacity-50 position-relative">© Participant Portal</div>
+  </div>
+
+  <!-- Form panel -->
+  <div class="col-12 col-lg-6 d-flex align-items-center justify-content-center bg-white p-4">
+    <div class="w-100" style="max-width: 400px;">
+
+      <div class="d-lg-none text-center mb-4">
+        <span class="bg-brand-gradient text-white rounded-3 d-inline-flex align-items-center justify-content-center fw-bold fs-4"
+              style="width: 52px; height: 52px;">A</span>
       </div>
 
-      <form [formGroup]="loginForm" (ngSubmit)="submit()">
+      <h1 class="display-6 fw-bold mb-1">Sign in</h1>
+      <p class="text-body-secondary mb-4">Welcome back. Enter your details to continue.</p>
 
+      <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
         <div class="form-floating mb-3">
-          <input type="text" id="username"
-                 class="form-control bg-light border-0 rounded-3"
-                 placeholder="Username"
-                 formControlName="username" autocomplete="username"
+          <input type="text" id="username" class="form-control bg-light border-0 rounded-3"
+                 placeholder="Username" formControlName="username" autocomplete="username"
                  [class.is-invalid]="username.invalid && username.touched">
           <label for="username">Username</label>
           <div class="invalid-feedback">Username is required.</div>
         </div>
-        <div class="form-floating mb-3 position-relative">
+
+        <div class="form-floating mb-4 position-relative">
           <input [type]="showPassword() ? 'text' : 'password'" id="password"
                  class="form-control bg-light border-0 rounded-3 pe-5"
-                 placeholder="Password"
-                 formControlName="password" autocomplete="current-password"
+                 placeholder="Password" formControlName="password" autocomplete="current-password"
                  [class.is-invalid]="password.invalid && password.touched">
           <label for="password">Password</label>
           <button type="button"
-                  class="btn btn-sm btn-link text-dark text-decoration-none
-                         position-absolute top-50 end-0 translate-middle-y me-2"
-                  style="z-index: 5;"
+                  class="btn btn-sm btn-link text-body-secondary position-absolute top-50 end-0 translate-middle-y me-2 z-3"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
                   (click)="toggle()">
-            {{ showPassword() ? 'Hide' : 'Show' }}
+            <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
           </button>
           <div class="invalid-feedback">Password is required.</div>
         </div>
 
-        <button type="submit" class="btn btn-brand bg-primary-subtle btn-lg nav-pill w-100" [disabled]="!loginForm.valid" >Login</button>
+        <button type="submit" class="btn btn-lg rounded-pill w-100 text-white border-0 bg-brand-gradient">
+          Sign in <i class="bi bi-arrow-right ms-1"></i>
+        </button>
       </form>
 
       @if (message()) {
-        <div class="alert mt-4 mb-0 border-0 rounded-3"
-             [class.alert-success]="isSuccess()"
-             [class.alert-danger]="!isSuccess()"
-             role="alert">
+        <div class="alert border-0 rounded-3 mt-4 mb-0"
+             [class.alert-success]="isSuccess()" [class.alert-danger]="!isSuccess()" role="alert">
           {{ message() }}
         </div>
       }
