@@ -20,8 +20,6 @@
       </p>
       <ul class="list-unstyled mb-0">
         <li class="mb-2"><i class="bi bi-shield-check text-primary me-2"></i>Secure sign-in with Keycloak</li>
-        <li class="mb-2"><i class="bi bi-search text-primary me-2"></i>Instant search by name or BIC</li>
-        <li><i class="bi bi-image text-primary me-2"></i>Bank logos at a glance</li>
       </ul>
     </div>
 
@@ -57,8 +55,13 @@
           <label for="password">Password</label>
           <button type="button"
                   class="btn btn-sm btn-link text-body-secondary position-absolute top-50 end-0 translate-middle-y me-2 z-3"
-                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
                   (click)="toggle()">
+                  @if (showPassword()) {
+                    Hide
+                  }
+                  @else{
+                    Show
+                  }
             <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
           </button>
           <div class="invalid-feedback">Password is required.</div>
